@@ -19,7 +19,7 @@ public class MainServlet extends HttpServlet {
 	
 	
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		String operation=request.getParameter("operations");
+		String operation=request.getParameter("operation");
 		if(operation.equals("AddBook")) {
 			String result=addBook(request);
 			if(result.equals("SUCCESS")) {
@@ -34,16 +34,16 @@ public class MainServlet extends HttpServlet {
 		}
 		else if(operation.equals("Search")) {
 			String isbn=request.getParameter("isbn");
-		    BookBean bookbean=viewBook(isbn);
-		    if(bookbean==null) {
-		    	response.sendRedirect("Invalid.html");
-		    }else {
-		    	HttpSession session=request.getSession();
-		    	session.setAttribute("book", bookbean);
-		    	RequestDispatcher rd=request.getRequestDispatcher("viewServlet");
-		    	rd.forward(request,response);
-		    }
-			
+			BookBean bookbean=viewBook(isbn);
+			if(bookbean==null) {
+				response.sendRedirect("Invalid.html");
+			}
+			else {
+				HttpSession session=request.getSession();
+				session.setAttribute("book", bookbean);
+				RequestDispatcher rd=request.getRequestDispatcher("ViewServlet");
+				rd.forward(request, response);
+			}
 		}
 	}
 	

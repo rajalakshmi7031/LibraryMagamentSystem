@@ -6,22 +6,21 @@ import java.sql.SQLException;
 
 public class DBUtil {
 	public static Connection getDBConnection() {
-    	Connection connection = null;
-    	try {
+		try {
 			Class.forName("oracle.jdbc.driver.OracleDriver");
-			String url="jdbc:oracle:thin:@localhost:1521:xe";
-		    String user="system";
-		    String pass="admin";
-		    connection=DriverManager.getConnection(url,user,pass);
-		    connection.setAutoCommit(false); 
-      } catch (ClassNotFoundException e) {
-		e.printStackTrace();
-		return null;
-	   }catch(SQLException e) {
-			System.out.println(e);
-			return null;
-		}
-    	return connection;
-    }
-
+		    String url="jdbc:oracle:thin:@localhost:1521:xe";
+	        String user="system";
+	        String pass="admin";
+	        Connection connection = DriverManager.getConnection(url,user,pass);
+	        return connection;
+			
+		} catch(SQLException e) {
+    		System.out.print(e);
+    		return null;
+    	}
+    	catch(ClassNotFoundException e) {
+    		System.out.print(e);
+    		return null;
+    	}
+	}
 }

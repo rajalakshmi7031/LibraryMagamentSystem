@@ -22,11 +22,11 @@ public class ViewServlet extends HttpServlet {
 		HttpSession session=request.getSession();
 		BookBean bookbean=(BookBean)session.getAttribute("book");
 		out.print("<html><body>");
-		out.print("Book Title:"+bookbean.getBookName());
-		out.print("Author Name:"+bookbean.getAuthor().getAuthorName());
-		out.print("Author Contact:"+bookbean.getAuthor().getConductNumber());
-		out.print("Book Price:"+bookbean.getCost());
-		out.print("Book ISBN"+bookbean.getIsbn());
+		out.print("Book Title:"+bookbean.getBookName()+"<br>"+"<br>");
+		out.print("Author Name:"+bookbean.getAuthor().getAuthorName()+"<br>"+"<br>");
+		out.print("Author Contact:"+bookbean.getAuthor().getContactNo()+"<br>"+"<br>");
+		out.print("Book Price:"+bookbean.getCost()+"<br>"+"<br>");
+		out.print("Book ISBN"+bookbean.getIsbn()+"<br>"+"<br>");
 		out.print("</body></html>");
 	}
 

@@ -3,7 +3,7 @@ package com.wipro.book.bean;
 public class AuthorBean {
 	private int authorCode;
 	private String authorName;
-	private long conductNumber;
+	private long contactNo;
 	public int getAuthorCode() {
 		return authorCode;
 	}
@@ -16,11 +16,12 @@ public class AuthorBean {
 	public void setAuthorName(String authorName) {
 		this.authorName = authorName;
 	}
-	public long getConductNumber() {
-		return conductNumber;
+	public long getContactNo() {
+		return contactNo;
 	}
-	public void setConductNumber(long conductNumber) {
-		this.conductNumber = conductNumber;
+	public void setContactNo(long contactNo) {
+		// TODO Auto-generated method stub
+		this.contactNo = contactNo;
 	}
 	
 

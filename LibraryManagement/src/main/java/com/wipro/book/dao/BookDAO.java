@@ -3,55 +3,51 @@ package com.wipro.book.dao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 
 import com.wipro.book.bean.BookBean;
 import com.wipro.book.util.DBUtil;
 
-
-
 public class BookDAO {
 	public int createBook(BookBean bookBean) {
-		int status = 0;
-	       try {
-	            Connection con = DBUtil.getDBConnection();
-	            String sql = "INSERT INTO Book_tbl  VALUES (?, ?, ?, ?, ?)";
-	            PreparedStatement ps = con.prepareStatement(sql);
-	            ps.setString(1, bookBean.getIsbn());
-	            ps.setString(2, bookBean.getBookName());
-	            ps.setString(3, String.valueOf(bookBean.getAuthor()));
-	            ps.setString(4, String.valueOf(bookBean.getBookType()));
-	            ps.setFloat(5, bookBean.getCost());
-	            status = ps.executeUpdate();
-           con.commit();
-	        } catch (Exception e) {
-	            System.out.println(e);
-	        }
-
-	        return status;
-		
+		Connection connection=DBUtil.getDBConnection();
+		String query="Insert into Book_Tbl VALUES(?,?,?,?,?)";
+	    try {
+		PreparedStatement ps=connection.prepareStatement(query);
+		ps.setString(1,bookBean.getIsbn());
+		ps.setString(2, bookBean.getBookName());
+		ps.setInt(4,bookBean.getAuthor().getAuthorCode());
+		ps.setString(3,String.valueOf(bookBean.getBookType()));
+		ps.setFloat(5,bookBean.getCost());
+		int row=ps.executeUpdate();
+		if(row>0) {
+			return 1;
+		}
+	    }catch(SQLException e) {
+	    	e.printStackTrace();
+	    }
+		return 0;	
 	}
 	public BookBean fetchBook(String isbn) {
-		BookBean bookbean=null;
+		Connection connection=DBUtil.getDBConnection();
+		String query="Select * from Book_Tbl where ISBN=? ";
 		try {
-			Connection con=DBUtil.getDBConnection();
-			String sql="SELECT * FROM Book_tbl WHERE isbn = ?";
-			PreparedStatement ps = con.prepareStatement(sql);
-			ps.setString(1, isbn);
+			PreparedStatement ps=connection.prepareStatement(query);
+			ps.setString(1,isbn);
 			ResultSet rs=ps.executeQuery();
-			 if (rs.next()) {
-		            bookbean= new BookBean();
-		            bookbean.setIsbn(rs.getString(1));
-		            bookbean.setBookName(rs.getString(2));
-		            bookbean.setAuthor(new AuthorDAO().getAuthor(rs.getInt(4)));
-		            bookbean.setBookType(rs.getString(4).charAt(0));
-		            bookbean.setCost(rs.getFloat(5));
-		        }
-		}catch(Exception e) {
-			System.out.println(e);
-		}
-		
-		return bookbean;
-		
+			if(rs.next()) {
+				BookBean bookbean=new BookBean();
+				bookbean.setIsbn(rs.getString("ISBN"));
+				bookbean.setBookName(rs.getString("Book_title"));
+				bookbean.setBookType(rs.getString("Book_type").charAt(0));
+				bookbean.setAuthor(new AuthorDAO().getAuthor(rs.getInt("Author_code")));
+		        bookbean.setCost(rs.getFloat("Book_cost"));
+		        return bookbean;
+			}
+		    }catch(SQLException e) {
+		    	e.printStackTrace();
+		    }
+		return null;
 	}
 
 }
